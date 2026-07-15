@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+/* PixelForge — global base. Chi tiết theme/token sẽ chuyển vào @theme khi mở rộng. */
+/* Token mặc định = theme tối (dùng khi data-theme chưa đặt hoặc = 'dark'). */
+@theme {
+  --color-pf-bg: #0f1115;
+  --color-pf-panel: #171a21;
+  --color-pf-panel-2: #1f232c;
+  --color-pf-border: #2b3039;
+  --color-pf-text: #e5e7eb;
+  --color-pf-muted: #9aa4b2;
+  --color-pf-accent: #a855f7;
+}
+
+/* Theme sáng */
+:root[data-theme='light'] {
+  --color-pf-bg: #f4f5f7;
+  --color-pf-panel: #ffffff;
+  --color-pf-panel-2: #eceef1;
+  --color-pf-border: #d6d9de;
+  --color-pf-text: #1a1d23;
+  --color-pf-muted: #5b6472;
+  --color-pf-accent: #7c3aed;
+}
+
+/* Theme tương phản cao (a11y — NFR-A11Y) */
+:root[data-theme='high-contrast'] {
+  --color-pf-bg: #000000;
+  --color-pf-panel: #000000;
+  --color-pf-panel-2: #141414;
+  --color-pf-border: #ffffff;
+  --color-pf-text: #ffffff;
+  --color-pf-muted: #ffd400;
+  --color-pf-accent: #ffd400;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-pf-bg);
+  color: var(--color-pf-text);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; /* app tự quản lý scroll trong panel */
+}
+
+/* Canvas nền pixel-perfect */
+canvas {
+  image-rendering: pixelated;
+}

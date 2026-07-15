@@ -1,0 +1,26 @@
+[package]
+name = "pixelforge"
+version = "0.1.0"
+description = "PixelForge — Pixel Art Converter & Tileset Editor"
+authors = ["PixelForge"]
+edition = "2021"
+rust-version = "1.77"
+
+# Lib để Tauri 2 dùng chung cho desktop + mobile; main.rs chỉ gọi run().
+[lib]
+name = "pixelforge_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+# Engine xử lý ảnh (thuần Rust, test độc lập). Xem crates/core + docs/03.
+pixelforge-core = { path = "../crates/core" }
+tauri-plugin-dialog = "2"
+
+# [profile.*] phải đặt ở workspace root (Cargo.toml gốc), không ở crate thành viên.
